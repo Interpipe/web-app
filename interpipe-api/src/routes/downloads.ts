@@ -49,7 +49,7 @@ router.post('/', async (req, res) => {
     res.status(201).json(item);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     res.status(500).json({ message: 'Error creating download item' });
   }
@@ -66,7 +66,7 @@ router.put('/:id', async (req, res) => {
     res.json(item);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     res.status(500).json({ message: 'Error updating download item' });
   }

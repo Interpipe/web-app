@@ -56,7 +56,7 @@ router.post('/', async (req: Request, res: Response) => {
     res.status(201).json(submission);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     console.error('Error creating contact submission:', error);
     res.status(500).json({ message: 'Error creating contact submission' });
@@ -91,7 +91,7 @@ router.patch('/:id/status', async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error updating contact status:', error);
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
       return res.status(404).json({ message: 'Contact submission not found' });

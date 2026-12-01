@@ -83,7 +83,7 @@ export const createProduct = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error creating product:', error);
     if (error instanceof ZodError) {
-      return res.status(400).json({ message: 'Invalid product data', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid product data', errors: error.issues });
     }
     res.status(500).json({ message: 'Error creating product' });
   }
@@ -126,7 +126,7 @@ export const updateProduct = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error updating product:', error);
     if (error instanceof ZodError) {
-      return res.status(400).json({ message: 'Invalid product data', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid product data', errors: error.issues });
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
       return res.status(404).json({ message: 'Product not found' });
