@@ -38,7 +38,14 @@
       "picomatch": "^2.3.2"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^9.0.7"
-    }
+      "minimatch": "11.0.1"
+    },
+    "@typescript-eslint/eslint-plugin": {
+      "minimatch": "11.0.1"
+    },
+    "@typescript-eslint/type-utils": {
+      "minimatch": "11.0.1"
+    },
+    "cross-spawn": "7.1.0"
   }
 }
