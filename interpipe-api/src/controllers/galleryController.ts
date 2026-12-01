@@ -50,7 +50,7 @@ export const createGalleryItem = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error creating gallery item:', error);
     if (error instanceof ZodError) {
-      return res.status(400).json({ message: 'Invalid gallery item data', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid gallery item data', errors: error.issues });
     }
     res.status(500).json({ message: 'Error creating gallery item' });
   }
@@ -70,7 +70,7 @@ export const updateGalleryItem = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error updating gallery item:', error);
     if (error instanceof ZodError) {
-      return res.status(400).json({ message: 'Invalid gallery item data', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid gallery item data', errors: error.issues });
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
       return res.status(404).json({ message: 'Gallery item not found' });

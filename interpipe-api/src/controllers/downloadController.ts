@@ -50,7 +50,7 @@ export const createDownload = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error creating download item:', error);
     if (error instanceof ZodError) {
-      return res.status(400).json({ message: 'Invalid download item data', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid download item data', errors: error.issues });
     }
     res.status(500).json({ message: 'Error creating download item' });
   }
@@ -70,7 +70,7 @@ export const updateDownload = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error updating download item:', error);
     if (error instanceof ZodError) {
-      return res.status(400).json({ message: 'Invalid download item data', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid download item data', errors: error.issues });
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
       return res.status(404).json({ message: 'Download item not found' });

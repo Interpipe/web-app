@@ -16,7 +16,7 @@ export const submitContactForm = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error submitting contact form:', error);
     if (error instanceof ZodError) {
-      return res.status(400).json({ message: 'Invalid contact form data', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid contact form data', errors: error.issues });
     }
     res.status(500).json({ message: 'Error submitting contact form' });
   }
@@ -85,7 +85,7 @@ export const updateContactStatus = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error updating contact status:', error);
     if (error instanceof ZodError) {
-      return res.status(400).json({ message: 'Invalid status data', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid status data', errors: error.issues });
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
       return res.status(404).json({ message: 'Contact submission not found' });

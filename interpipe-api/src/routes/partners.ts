@@ -48,10 +48,10 @@ router.post('/', async (req, res) => {
     res.status(201).json(partner);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      console.log('Validation errors:', error.errors);
+      console.log('Validation errors:', error.issues);
       return res.status(400).json({ 
         message: 'Invalid input', 
-        errors: error.errors,
+        errors: error.issues,
         receivedData: req.body 
       });
     }
@@ -71,7 +71,7 @@ router.put('/:id', async (req, res) => {
     res.json(partner);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     res.status(500).json({ message: 'Error updating partner' });
   }

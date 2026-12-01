@@ -83,7 +83,7 @@ router.post('/', async (req, res) => {
   } catch (error) {
     console.error('Error creating product:', error);
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     res.status(500).json({ message: 'Error creating product' });
   }
@@ -112,7 +112,7 @@ router.put('/:id', async (req, res) => {
   } catch (error) {
     console.error('Error updating product:', error);
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     res.status(500).json({ message: 'Error updating product' });
   }

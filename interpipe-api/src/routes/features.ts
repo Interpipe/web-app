@@ -47,7 +47,7 @@ router.post('/', async (req, res) => {
     res.status(201).json(feature);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     res.status(500).json({ message: 'Error creating feature' });
   }
@@ -64,7 +64,7 @@ router.put('/:id', async (req, res) => {
     res.json(feature);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ message: 'Invalid input', errors: error.errors });
+      return res.status(400).json({ message: 'Invalid input', errors: error.issues });
     }
     res.status(500).json({ message: 'Error updating feature' });
   }
